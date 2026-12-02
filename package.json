@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "今天吃这桌 — 聚餐真实选店、按人数配菜、支付宝口碑团购比价与约饭定店智能助手",
+  "description": "今天吃这桌 — 聚餐真实选店、按人数防浪费配菜、团购比价精算与约饭 AA 助手",
   "scripts": {
     "test": "node --test tests/test_engine.mjs"
   }
