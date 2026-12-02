@@ -61,10 +61,13 @@ def main():
     draw_rounded_rect(draw, (76, 86, 516, 146), 30, fill="#FFF0EA", outline="#F3C5B4", width=2)
     draw.text((104, 98), "生活好帮手 · 吃好每顿饭", fill="#C8411D", font=f_badge)
 
-    # 正式品牌图标 + 大标题
+    # 正式品牌图标（满铺直角底 + 4x 超采样抗锯齿圆角遮罩） + 大标题
     if LOGO.exists():
         logo_img = Image.open(LOGO).convert("RGBA").resize((120, 120), Image.Resampling.LANCZOS)
-        img.paste(logo_img, (76, 190), logo_img)
+        mask_4x = Image.new("L", (480, 480), 0)
+        ImageDraw.Draw(mask_4x).rounded_rectangle((0, 0, 479, 479), radius=112, fill=255)
+        logo_mask = mask_4x.resize((120, 120), Image.Resampling.LANCZOS)
+        img.paste(logo_img, (76, 190), logo_mask)
     draw = ImageDraw.Draw(img)
     draw.text((222, 192), "今天吃这桌", fill="#1F1D1A", font=f_title)
 
